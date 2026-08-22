@@ -5,9 +5,31 @@ function Login({ onLogin }) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    console.log('Submitting:', identifier, password)
+    setError('')
+
+    try {
+      const credentials = btoa(`${identifier}:${password}`)
+      console.log('Encoded credentials:', credentials)
+      const response = await fetch('https://learn.reboot01.com/api/auth/signin', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Basic ${credentials}`
+        }
+      })
+
+      if (!response.ok) {
+        throw new Error('Invalid username/email or password')
+      }
+
+      const jwt = await response.json()
+      console.log('Got JWT:', jwt)   // temporary — remove once confirmed working
+      localStorage.setItem('jwt', jwt)
+      onLogin(jwt)
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   return (
