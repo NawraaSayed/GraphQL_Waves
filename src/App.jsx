@@ -1,15 +1,22 @@
 import { useState } from 'react'
 import Login from './Login'
-import './App.css'
 
 function App() {
-  const [jwt, setJwt] = useState(null)
+  const [jwt, setJwt] = useState(() => localStorage.getItem('jwt'))
+
+  function handleLogout() {
+    localStorage.removeItem('jwt')
+    setJwt(null)
+  }
 
   return (
     <div className="app">
       <h1>School Profile</h1>
       {jwt ? (
-        <p>Logged in! (Profile component goes here)</p>
+        <div>
+          <p>Logged in! (Profile component goes here)</p>
+          <button onClick={handleLogout}>Log out</button>
+        </div>
       ) : (
         <Login onLogin={setJwt} />
       )}

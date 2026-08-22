@@ -10,10 +10,10 @@
 
 ## 2. Authentication
 
-- [ ] Implement JWT login request (Basic Auth)
-- [ ] Store JWT in localStorage
-- [ ] Decode JWT to get user ID
-- [ ] Implement logout
+- [x] Implement JWT login request (Basic Auth)
+- [x] Store JWT in localStorage
+- [x] Decode JWT to get user ID
+- [x] Implement logout
 - [ ] ...
 - [ ] ...
 
