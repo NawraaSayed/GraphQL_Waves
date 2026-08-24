@@ -19,17 +19,17 @@
 
 ## 3. GraphQL Queries
 
-- [ ] Write normal query (user info)
-- [ ] Write nested query (result → user)
-- [ ] Write argument query (filter by ID)
+- [x] Write normal query (user info)
+- [x] Write nested query (result → user)
+- [x] Write argument query (filter by ID)
 - [ ] ...
 - [ ] ...
 
 ## 4. Profile Page
 
-- [ ] Display basic user info (id, login)
-- [ ] Display XP amount
-- [ ] Display audit ratio
+- [x] Display basic user info (id, login)
+- [x] Display XP amount
+- [x] Display audit ratio
 - [ ] ...
 - [ ] ...
 
