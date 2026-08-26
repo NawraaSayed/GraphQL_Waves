@@ -30,14 +30,14 @@
 - [x] Display basic user info (id, login)
 - [x] Display XP amount
 - [x] Display audit ratio
-- [ ] ...
+- [ ] ... -- two requests
 - [ ] ...
 
 ## 5. SVG Graphs
 
 - [ ] XP over time graph
 - [ ] Project pass/fail ratio graph
-- [ ] ...
+- [ ] ... -- check xp graph doesnt overflows
 - [ ] ...
 
 ## 6. Deployment

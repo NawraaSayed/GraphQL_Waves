@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { decodeJWT } from './utils/jwt'
 
 function Login({ onLogin }) {
   const [identifier, setIdentifier] = useState('')
@@ -11,12 +10,13 @@ function Login({ onLogin }) {
     setError('')
 
     try {
+
       const credentials = btoa(`${identifier}:${password}`)
       const response = await fetch('https://learn.reboot01.com/api/auth/signin', {
         method: 'POST',
         headers: {
-          'Authorization': `Basic ${credentials}`
-        }
+          Authorization: `Basic ${credentials}`,
+        },
       })
 
       if (!response.ok) {
@@ -26,7 +26,6 @@ function Login({ onLogin }) {
       const jwt = await response.json()
       localStorage.setItem('jwt', jwt)
       onLogin(jwt)
-
     } catch (err) {
       setError(err.message)
     }
