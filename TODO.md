@@ -35,8 +35,8 @@
 
 ## 5. SVG Graphs
 
-- [ ] XP over time graph
-- [ ] Project pass/fail ratio graph
+- [x] XP over time graph
+- [x] Project pass/fail ratio graph
 - [ ] ... -- check xp graph doesnt overflows
 - [ ] ...
 

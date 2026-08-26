@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { decodeJWT } from './utils/jwt'
 import { graphqlQuery } from './utils/graphql'
+import { formatXP, formatRatio } from './utils/format'
 import {
   USER_INFO_QUERY,
   XP_QUERY,
@@ -126,6 +127,21 @@ function Profile() {
     loadProfile()
   }, [])
 
+  useEffect(() => {
+    // Push a duplicate entry so there's something for the browser to pop:
+    // without this, pressing Back leaves the profile page entirely and
+    // popstate never fires here.
+    window.history.pushState(null, '', window.location.href)
+
+    function handlePopState() {
+      localStorage.removeItem('jwt')
+      window.location.href = '/'
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
   if (loading) {
     return <p>Loading profile...</p>
   }
@@ -143,12 +159,12 @@ function Profile() {
       <p>ID: {userInfo.id}</p>
       <p>Name: {userInfo.firstName} {userInfo.lastName}</p>
       <p>Email: {userInfo.email}</p>
-      <p>Audit Ratio: {userInfo.auditRatio}</p>
+      <p>Audit Ratio: {formatRatio(userInfo.auditRatio)}</p>
       <p>Level: {level ?? 'N/A'}</p>
       <p>Degree: {userInfo.degree ?? 'N/A'}</p>
       <p>Qualification: {userInfo.qualification ?? 'N/A'}</p>
       <p>Country: {userInfo.country ?? 'N/A'}</p>
-      <p>Total XP: {xpTotal.toLocaleString()}</p>
+      <p>Total XP: {formatXP(xpTotal)}</p>
       <XPOverTimeChart xpTransactions={xpTransactions} />
       <PassFailChart passCount={passCount} failCount={failCount} />
       <SkillsRadarChart
