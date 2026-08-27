@@ -90,7 +90,7 @@ body {
 }
 
 body:has(.login-page) {
-  background-image: url('/login%20wave.png');
+  background-image: url('./assets/login-wave.png');
   background-size: cover;
   background-position: center 75%;
   background-repeat: no-repeat;
@@ -98,7 +98,7 @@ body:has(.login-page) {
 }
 
 body:has(.dashboard-grid) {
-  background-image: url('/login%20wave.png');
+  background-image: url('./assets/login-wave.png');
   background-size: cover;
   background-position: center 75%;
   background-repeat: no-repeat;
@@ -155,7 +155,7 @@ body:has(.dashboard-grid) {
 .card:has(.stat-hero):not(:has(svg)) {
   position: relative;
   min-height: 340px;
-  background-image: url('/ratio-shark-transparent.svg');
+  background-image: url('./assets/ratio-shark-transparent.svg');
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 78% auto;
@@ -461,6 +461,17 @@ svg text {
 
 .login-card input {
   border-radius: var(--radius-lg);
+}
+
+.error-card {
+  text-align: center;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 @media (max-width: 768px) {

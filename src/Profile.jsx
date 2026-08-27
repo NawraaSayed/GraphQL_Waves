@@ -44,6 +44,10 @@ function resolveRootEventId(rootEvents) {
   return (moduleEvent ?? piscineEvent)?.id ?? null
 }
 
+function isAuthError(message) {
+  return /jwt|token|session|unauthoriz/i.test(message ?? '')
+}
+
 const ROW_ACCENTS = ['blue', 'yellow', 'purple', 'pink']
 
 function InfoList({ title, rows }) {
@@ -78,13 +82,21 @@ function Profile({ onLogout }) {
   const [skills, setSkills] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     async function loadProfile() {
+      setLoading(true)
+      setError('')
       try {
         const token = localStorage.getItem('jwt')
-        const decoded = decodeJWT(token)
+
+        let decoded
+        try {
+          decoded = decodeJWT(token)
+        } catch {
+          throw new Error('Your session is invalid. Please log in again.')
+        }
 
         const userId = Number(decoded.sub)
 
@@ -147,14 +159,14 @@ function Profile({ onLogout }) {
     }
 
     loadProfile()
-  }, [])
+  }, [attempt])
 
   useEffect(() => {
     window.history.pushState(null, '', window.location.href)
 
     function handlePopState() {
       localStorage.removeItem('jwt')
-      window.location.href = '/'
+      window.location.href = import.meta.env.BASE_URL
     }
 
     window.addEventListener('popstate', handlePopState)
@@ -166,7 +178,29 @@ function Profile({ onLogout }) {
   }
 
   if (error) {
-    return <p className="form-error">{error}</p>
+    const authError = isAuthError(error)
+    return (
+      <div className="login-page">
+        <h1>{authError ? 'Session expired' : 'Something went wrong'}</h1>
+        <div className="card login-card error-card">
+          <p className="form-error">
+            {authError
+              ? 'Your session has expired or is invalid. Please log in again to continue.'
+              : "We couldn't load your profile. Please check your connection and try again."}
+          </p>
+          <div className="error-actions">
+            {!authError && (
+              <button type="button" onClick={() => setAttempt((a) => a + 1)}>
+                Try again
+              </button>
+            )}
+            <button type="button" className="logout-btn" onClick={onLogout}>
+              Log out
+            </button>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   const auditRatio = userInfo.auditRatio ?? 0
