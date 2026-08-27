@@ -6,7 +6,7 @@
 - [x] Clean up boilerplate
 - [x] Create Login form UI
 - [x] Write project README
-- [ ] Replace placeholder favicon (`index.html` has a `todo` comment on the `<link rel="icon">` line)
+- [x] Replace placeholder favicon (`index.html` has a `todo` comment on the `<link rel="icon">` line)
 
 ## 2. Authentication
 
