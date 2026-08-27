@@ -184,7 +184,7 @@ function Profile({ onLogout }) {
           <InfoList
             title="Profile"
             rows={[
-              { label: 'Login', value: userInfo.login },
+              { label: 'Username', value: userInfo.login },
               { label: 'ID', value: userInfo.id },
               { label: 'Name', value: `${userInfo.firstName} ${userInfo.lastName}` },
               { label: 'Email', value: userInfo.email },

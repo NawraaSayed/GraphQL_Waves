@@ -16,7 +16,7 @@ function App() {
         <Profile onLogout={handleLogout} />
       ) : (
         <div className="login-page">
-          <h1>GraphQL</h1>
+          <h1>GraphQL Waves</h1>
           <div className="card login-card">
             <Login onLogin={setJwt} />
           </div>
