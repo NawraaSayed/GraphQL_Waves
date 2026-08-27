@@ -4,8 +4,8 @@ const MAX_RADIUS = 110
 const RING_FRACTIONS = [1 / 3, 2 / 3, 1] // reference gridlines at 33% / 66% / 100%
 const GRID_COLOR = '#d1d5db'
 const AXIS_COLOR = '#9ca3af'
-const FILL_COLOR = '#6366f1'
-const STROKE_COLOR = '#4338ca'
+const FILL_COLOR = 'var(--accent-purple-deep)'
+const STROKE_COLOR = 'var(--accent-purple-deep)'
 const EMPTY_COLOR = '#d1d5db'
 const LABEL_GAP = 18
 

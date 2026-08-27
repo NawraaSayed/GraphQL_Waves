@@ -2,8 +2,8 @@ const SIZE = 200
 const CENTER = SIZE / 2
 const OUTER_RADIUS = 80
 const INNER_RADIUS = 50
-const PASS_COLOR = '#22c55e'
-const FAIL_COLOR = '#ef4444'
+const PASS_COLOR = 'var(--accent-blue-deep)'
+const FAIL_COLOR = 'var(--accent-pink-deep)'
 const EMPTY_COLOR = '#d1d5db'
 
 function angleToPoint(angleDeg, radius, cx, cy) {

@@ -51,7 +51,7 @@ function Login({ onLogin }) {
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p className="form-error">{error}</p>}
       <button type="submit">Log in</button>
     </form>
   )

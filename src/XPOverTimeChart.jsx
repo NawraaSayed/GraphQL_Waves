@@ -3,7 +3,7 @@ const HEIGHT = 400
 const MARGIN = { top: 20, right: 20, bottom: 40, left: 70 }
 const CHART_WIDTH = WIDTH - MARGIN.left - MARGIN.right
 const CHART_HEIGHT = HEIGHT - MARGIN.top - MARGIN.bottom
-const LINE_COLOR = '#1565c0'
+const LINE_COLOR = 'var(--accent-purple-deep)'
 const TICK_COUNT = 4
 
 function XPOverTimeChart({ xpTransactions }) {

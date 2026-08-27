@@ -12,14 +12,15 @@ function App() {
 
   return (
     <div className="app">
-      <h1>School Profile</h1>
       {jwt ? (
-        <div>
-          <Profile />
-          <button onClick={handleLogout}>Log out</button>
-        </div>
+        <Profile onLogout={handleLogout} />
       ) : (
-        <Login onLogin={setJwt} />
+        <div className="login-page">
+          <h1>GraphQL</h1>
+          <div className="card login-card">
+            <Login onLogin={setJwt} />
+          </div>
+        </div>
       )}
     </div>
   )

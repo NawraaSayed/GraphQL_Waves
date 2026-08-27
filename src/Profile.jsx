@@ -44,7 +44,29 @@ function resolveRootEventId(rootEvents) {
   return (moduleEvent ?? piscineEvent)?.id ?? null
 }
 
-function Profile() {
+const ROW_ACCENTS = ['blue', 'yellow', 'purple', 'pink']
+
+function InfoList({ title, rows }) {
+  return (
+    <div className="card">
+      <div className="card-header">
+        <h3>{title}</h3>
+        <span className="card-menu">&#8943;</span>
+      </div>
+      {rows.map((row, i) => (
+        <div key={row.label} className={`list-row row-${ROW_ACCENTS[i % ROW_ACCENTS.length]}`}>
+          <span className="row-label">
+            <span className="row-dot" />
+            {row.label}
+          </span>
+          <span className="row-value">{row.value}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Profile({ onLogout }) {
   const [userInfo, setUserInfo] = useState(null)
   const [xpTransactions, setXpTransactions] = useState([])
   const [xpTotal, setXpTotal] = useState(0)
@@ -128,9 +150,6 @@ function Profile() {
   }, [])
 
   useEffect(() => {
-    // Push a duplicate entry so there's something for the browser to pop:
-    // without this, pressing Back leaves the profile page entirely and
-    // popstate never fires here.
     window.history.pushState(null, '', window.location.href)
 
     function handlePopState() {
@@ -143,38 +162,85 @@ function Profile() {
   }, [])
 
   if (loading) {
-    return <p>Loading profile...</p>
+    return <p className="loading-text">Loading profile...</p>
   }
 
   if (error) {
-    return <p style={{ color: 'red' }}>{error}</p>
+    return <p className="form-error">{error}</p>
   }
-  // console.log('XP Transactions:', xpTransactions)
-  // console.log('Finished Projects:', passCount, failCount)
-  // console.log('Skills:', skills.filter((s) => PROCESS_SKILLS.includes(s.skill)))
-  // console.log('Skills:', skills.filter((s) => LANGUAGE_SKILLS.includes(s.skill)))
+
+  const auditRatio = userInfo.auditRatio ?? 0
+  const auditRatioGood = auditRatio >= 1
+  const auditRatioPercent = Math.min(100, Math.max(0, (auditRatio / 2) * 100))
+
   return (
     <div>
-      <h2>{userInfo.login}</h2>
-      <p>ID: {userInfo.id}</p>
-      <p>Name: {userInfo.firstName} {userInfo.lastName}</p>
-      <p>Email: {userInfo.email}</p>
-      <p>Audit Ratio: {formatRatio(userInfo.auditRatio)}</p>
-      <p>Level: {level ?? 'N/A'}</p>
-      <p>Degree: {userInfo.degree ?? 'N/A'}</p>
-      <p>Qualification: {userInfo.qualification ?? 'N/A'}</p>
-      <p>Country: {userInfo.country ?? 'N/A'}</p>
-      <p>Total XP: {formatXP(xpTotal)}</p>
-      <XPOverTimeChart xpTransactions={xpTransactions} />
-      <PassFailChart passCount={passCount} failCount={failCount} />
-      <SkillsRadarChart
-        title="Technical / Process Skills"
-        skills={skills.filter((s) => PROCESS_SKILLS.includes(s.skill))}
-      />
-      <SkillsRadarChart
-        title="Language / Tech Skills"
-        skills={skills.filter((s) => LANGUAGE_SKILLS.includes(s.skill))}
-      />
+      <div className="page-header">
+        <h1>Welcome, {userInfo.firstName || userInfo.login}</h1>
+        <button className="logout-btn" onClick={onLogout}>Log out</button>
+      </div>
+      <div className="dashboard-grid">
+        <div className="dashboard-row">
+          <InfoList
+            title="Profile"
+            rows={[
+              { label: 'Login', value: userInfo.login },
+              { label: 'ID', value: userInfo.id },
+              { label: 'Name', value: `${userInfo.firstName} ${userInfo.lastName}` },
+              { label: 'Email', value: userInfo.email },
+            ]}
+          />
+          <InfoList
+            title="Academic Info"
+            rows={[
+              { label: 'Level', value: level ?? 'N/A' },
+              { label: 'Degree', value: userInfo.degree ?? 'N/A' },
+              { label: 'Qualification', value: userInfo.qualification ?? 'N/A' },
+              { label: 'Country', value: userInfo.country ?? 'N/A' },
+            ]}
+          />
+        </div>
+        <div className="card">
+          <div className="card-header">
+            <h3>XP Over Time</h3>
+            <span className="card-menu">&#8943;</span>
+          </div>
+          <p className="stat-hero">{formatXP(xpTotal)}</p>
+          <XPOverTimeChart xpTransactions={xpTransactions} />
+        </div>
+        <div className="dashboard-row">
+          <div className="card">
+            <div className="card-header">
+              <h3>Pass / Fail</h3>
+              <span className="card-menu">&#8943;</span>
+            </div>
+            <PassFailChart passCount={passCount} failCount={failCount} />
+          </div>
+          <div className="card">
+            <div className="card-header">
+              <h3>Audit Ratio</h3>
+              <span className="card-menu">&#8943;</span>
+            </div>
+            <p className="stat-hero">{formatRatio(userInfo.auditRatio)}</p>
+          </div>
+        </div>
+        <div className="dashboard-row">
+          <div className="card">
+            <div className="card-header">
+              <h3>Technical / Process Skills</h3>
+              <span className="card-menu">&#8943;</span>
+            </div>
+            <SkillsRadarChart skills={skills.filter((s) => PROCESS_SKILLS.includes(s.skill))} />
+          </div>
+          <div className="card">
+            <div className="card-header">
+              <h3>Language / Tech Skills</h3>
+              <span className="card-menu">&#8943;</span>
+            </div>
+            <SkillsRadarChart skills={skills.filter((s) => LANGUAGE_SKILLS.includes(s.skill))} />
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
