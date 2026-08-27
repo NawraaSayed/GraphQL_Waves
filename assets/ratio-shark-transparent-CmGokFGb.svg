@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Cartoon shark</title>
+  <desc id="desc">A happy jumping blue cartoon shark with a transparent background.</desc>
+  <defs>
+    <linearGradient id="bodyBlue" x1="210" y1="55" x2="430" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5f94ae"/>
+      <stop offset=".55" stop-color="#578ca8"/>
+      <stop offset="1" stop-color="#477f9d"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="210" y1="100" x2="300" y2="485" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#effcff"/>
+      <stop offset=".72" stop-color="#e2f6f8"/>
+      <stop offset="1" stop-color="#c8d9d9"/>
+    </linearGradient>
+    <linearGradient id="mouth" x1="245" y1="166" x2="245" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8f284d"/>
+      <stop offset="1" stop-color="#df4369"/>
+    </linearGradient>
+  </defs>
+
+  <!-- White sticker edge behind the entire shark -->
+  <g fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M217 309c-34 9-58 2-84-6-11-3-16 6-12 19 13 38 46 61 91 70l20-58Z"/>
+    <path d="M467 405c29-8 49-2 72 6 10 3 14-6 12-17-5-34-16-57-35-76l-50 36Z"/>
+    <path d="M224 45c61-18 136 18 191 72 39 38 61 79 76 115 12-35 17-66 36-73 18-7 35 10 36 37 3 56-16 98-48 126 23 25 31 58 22 86-28-8-48-8-70 0-23 42-59 74-106 94-54 23-117 15-185 11-17 28-43 50-74 70-13-35-9-69 9-101-16-27-22-67-43-104 48 4 80 25 106 56 8-28 24-48 47-56-13-23-27-46-37-71-25-61-38-115-25-168 11-46 31-82 65-94Z"/>
+    <path d="M510 151c28 12 47 32 56 61"/>
+    <path d="M524 145c29 13 47 33 55 62"/>
+  </g>
+
+  <!-- Back fins -->
+  <path d="M217 309c-34 9-58 2-84-6-11-3-16 6-12 19 13 38 46 61 91 70l20-58Z" fill="#4f87a3" stroke="#2c2a2c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M135 318c14 27 36 43 66 51" fill="none" stroke="#6aa0b8" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <path d="M467 405c29-8 49-2 72 6 10 3 14-6 12-17-5-34-16-57-35-76l-50 36Z" fill="#4c829e" stroke="#2c2a2c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M516 337c11 20 15 42 14 61" fill="none" stroke="#6398b0" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+
+  <!-- Main body silhouette -->
+  <path d="M224 45c61-18 136 18 191 72 39 38 61 79 76 115 12-35 17-66 36-73 18-7 35 10 36 37 3 56-16 98-48 126 23 25 31 58 22 86-28-8-48-8-70 0-23 42-59 74-106 94-54 23-117 15-185 11-17 28-43 50-74 70-13-35-9-69 9-101-16-27-22-67-43-104 48 4 80 25 106 56 8-28 24-48 47-56-13-23-27-46-37-71-25-61-38-115-25-168 11-46 31-82 65-94Z" fill="url(#bodyBlue)" stroke="#2d2b2d" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Tail separation and tail accents -->
+  <path d="M176 513c-24-8-47-17-65-31" fill="none" stroke="#2d2b2d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M105 487c20 5 40 12 59 24-20 5-39 4-58-3" fill="#315f78" stroke="#2d2b2d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M111 500c14 9 29 14 44 16" fill="none" stroke="#6ca0b6" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+
+  <!-- Raised right fin contour -->
+  <path d="M433 296c31-22 46-53 58-87 8-25 14-47 29-49 19-3 32 19 32 48 1 45-15 83-44 111-16 16-35 28-57 36" fill="#5288a4" stroke="#2d2b2d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M456 300c25-23 38-51 45-83" fill="none" stroke="#6ca1b8" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+
+  <!-- Light belly, face, and inner body -->
+  <path d="M211 86c43-17 103 10 147 51 37 34 59 73 75 105 13-5 24-15 34-27 3 19-4 34-18 47 9 0 18-3 27-8-8 22-24 39-48 48 1 67-21 126-59 164-26 25-56 39-89 40-16-18-27-30-42-37-15 5-22 18-31 34-23-2-40-9-57-20 31-16 48-37 54-63 14-61-2-119-27-176-23-54-31-103-20-137 7-23 18-39 34-45Z" fill="url(#belly)" stroke="#2d2b2d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M151 483c22-9 39-23 52-44 0 19-3 35-10 49-13 5-27 4-42-5Z" fill="#aebfc0" opacity=".9"/>
+  <path d="M222 401c-3 17-2 30 1 43" fill="none" stroke="#a7bfc2" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 11"/>
+
+  <!-- Mouth -->
+  <path d="M198 189c9-17 29-28 53-29 27-1 45 11 49 29 5 20-8 38-29 46-21 8-46 3-61-11-11-10-16-23-12-35Z" fill="url(#mouth)" stroke="#2d2b2d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M202 188c12-15 29-23 50-24 22-1 38 7 45 21-17-6-34-5-49 3-16 9-31 9-46 0Z" fill="#76213e" opacity=".65"/>
+
+  <!-- Teeth -->
+  <g fill="#fff" stroke="#2d2b2d" stroke-width="3" stroke-linejoin="round">
+    <path d="M205 182l16 5-5 17-14-12Z"/>
+    <path d="M222 171l19 6-9 17-15-11Z"/>
+    <path d="M247 164l14 14-15 10-8-16Z"/>
+    <path d="M271 164l15 12-14 10-11-13Z"/>
+    <path d="M219 221l17-5 6 17-15-4Z"/>
+    <path d="M247 231l12-17 13 13-12 7Z"/>
+    <path d="M276 224l13-15 5 10-9 8Z"/>
+  </g>
+  <path d="M212 216c18 17 46 22 68 9" fill="none" stroke="#ec6d89" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+
+  <!-- Eye -->
+  <ellipse cx="344" cy="135" rx="17" ry="25" fill="#2a2929" transform="rotate(-8 344 135)"/>
+  <ellipse cx="349" cy="127" rx="5" ry="7" fill="#fff"/>
+  <circle cx="351" cy="142" r="3.5" fill="#fff"/>
+
+  <!-- Gills -->
+  <g fill="none" stroke="#2d2b2d" stroke-width="5" stroke-linecap="round">
+    <path d="M371 143c-2 10-7 20-14 27"/>
+    <path d="M384 151c-2 10-7 19-14 27"/>
+  </g>
+
+  <!-- Body markings and texture -->
+  <g fill="none" stroke="#2d5368" stroke-width="4" stroke-linecap="round">
+    <ellipse cx="425" cy="195" rx="6" ry="10" transform="rotate(-26 425 195)"/>
+    <ellipse cx="435" cy="219" rx="6" ry="10" transform="rotate(-29 435 219)"/>
+    <ellipse cx="443" cy="243" rx="6" ry="10" transform="rotate(-31 443 243)"/>
+    <ellipse cx="435" cy="401" rx="5" ry="9" transform="rotate(34 435 401)"/>
+    <ellipse cx="424" cy="421" rx="5" ry="9" transform="rotate(40 424 421)"/>
+    <ellipse cx="346" cy="491" rx="5" ry="10" transform="rotate(73 346 491)"/>
+    <ellipse cx="318" cy="497" rx="5" ry="10" transform="rotate(70 318 497)"/>
+  </g>
+  <g fill="none" stroke="#73a8bd" stroke-width="5" stroke-linecap="round" opacity=".55">
+    <path d="M389 260c18 35 22 71 12 107"/>
+    <path d="M396 451c-12 14-25 25-40 33"/>
+    <path d="M294 64c43 9 82 32 113 63"/>
+  </g>
+
+  <!-- Fin/body crease -->
+  <path d="M451 355c21-9 42-21 62-37" fill="none" stroke="#2d2b2d" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Motion marks over raised fin -->
+  <g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M510 151c28 12 47 32 56 61"/>
+    <path d="M524 145c29 13 47 33 55 62"/>
+  </g>
+  <g fill="none" stroke="#2d2b2d" stroke-width="4" stroke-linecap="round">
+    <path d="M510 151c28 12 47 32 56 61"/>
+    <path d="M524 145c29 13 47 33 55 62"/>
+  </g>
+</svg>
